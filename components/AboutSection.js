@@ -16,7 +16,7 @@ export default function AboutSection() {
 
   return (
     <section id="about" className="py-24" style={{ background: 'var(--surface)' }}>
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="container-xl">
         <div className="text-center mb-16">
           <span className="section-badge">
             About
@@ -29,7 +29,7 @@ export default function AboutSection() {
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-6 max-w-5xl mx-auto">
+        <div className="grid lg:grid-cols-2 gap-6 container-sm" style={{ padding: 0 }}>
           {/* Background + Education - Left column */}
           <div className="space-y-6">
             {/* Background */}

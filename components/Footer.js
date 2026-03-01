@@ -50,7 +50,7 @@ export default function Footer() {
       {/* Subtle top gradient */}
       <div className="absolute top-0 left-0 right-0 h-px" style={{ background: 'var(--border)' }}></div>
 
-      <div className="relative mx-auto max-w-6xl px-6">
+      <div className="relative container-xl">
         <div className="text-center mb-12">
           <span className="section-badge">
             Contact
@@ -58,7 +58,7 @@ export default function Footer() {
           <h3 className="text-3xl sm:text-4xl font-bold text-white mb-4">
             Let&apos;s Connect
           </h3>
-          <p className="text-neutral-400 text-base max-w-lg mx-auto">
+          <p className="text-neutral-400 text-base mw-lg">
             I&apos;m always open to discussing new opportunities, collaborations, and interesting projects.
           </p>
         </div>

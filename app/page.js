@@ -86,7 +86,7 @@ export default function Home() {
     <div className="min-h-screen" style={{ background: 'var(--background)' }}>
       {/* Navigation */}
       <header className="fixed top-0 w-full z-50 glass-strong">
-        <div className="flex justify-between items-center px-6 py-4 max-w-6xl mx-auto w-full">
+        <div className="container-xl flex justify-between items-center py-4">
           <Link href="#home" className="text-lg font-bold text-gradient font-mono tracking-tight">
             KZ
           </Link>
@@ -134,7 +134,7 @@ export default function Home() {
 
       {/* Hero Section */}
       <section id="home" className="relative flex flex-col items-center justify-center min-h-screen pt-20 bg-gradient-hero">
-        <div className="mx-auto max-w-3xl px-6 relative z-10">
+        <div className="container-md relative z-10">
           <div className="text-center">
             {/* Status */}
             <div className="animate-fade-in-down opacity-0" style={{ animationDelay: '0.1s', animationFillMode: 'forwards' }}>
@@ -151,7 +151,7 @@ export default function Home() {
             </h1>
 
             {/* Role */}
-            <p className="text-lg sm:text-xl text-neutral-400 max-w-xl mx-auto leading-relaxed mb-10 animate-fade-in-up opacity-0" style={{ animationDelay: '0.35s', animationFillMode: 'forwards' }}>
+            <p className="text-lg sm:text-xl text-neutral-400 mw-xl leading-relaxed mb-10 animate-fade-in-up opacity-0" style={{ animationDelay: '0.35s', animationFillMode: 'forwards' }}>
               <span className="text-neutral-200 font-medium">Software Engineer</span> &amp; <span className="text-neutral-200 font-medium">Data Scientist</span> building solutions that bridge technology and real-world impact.
             </p>
 
@@ -181,7 +181,7 @@ export default function Home() {
           </div>
 
           {/* Quick Stats */}
-          <div className="mt-20 grid grid-cols-3 gap-4 max-w-lg mx-auto animate-fade-in-up opacity-0" style={{ animationDelay: '0.65s', animationFillMode: 'forwards' }}>
+          <div className="mt-20 grid grid-cols-3 gap-4 mw-lg animate-fade-in-up opacity-0" style={{ animationDelay: '0.65s', animationFillMode: 'forwards' }}>
             <div className="text-center py-4 border-r border-neutral-800">
               <div className="text-2xl font-bold text-gradient">4+</div>
               <div className="text-xs text-neutral-500 mt-1 font-medium">Projects</div>
@@ -213,7 +213,7 @@ export default function Home() {
 
       {/* Projects Section */}
       <section id="projects" className="py-24" style={{ background: 'var(--background)' }}>
-        <div className="mx-auto max-w-6xl px-6">
+        <div className="container-xl">
           <div className="text-center mb-16">
             <span className="section-badge">
               Featured Work

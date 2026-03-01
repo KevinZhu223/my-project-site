@@ -38,7 +38,7 @@ export default function ExperienceSection() {
 
   return (
     <section className="py-24" id="experience" style={{ background: 'var(--surface)' }}>
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="container-xl">
         {/* Section Header */}
         <div className="text-center mb-16">
           <span className="section-badge">
@@ -53,7 +53,7 @@ export default function ExperienceSection() {
         </div>
 
         {/* Timeline - Desktop */}
-        <div className="relative max-w-4xl mx-auto hidden md:block">
+        <div className="relative container-lg hidden md:block" style={{ padding: 0 }}>
           {/* Timeline Line */}
           <div className="timeline-line"></div>
 
