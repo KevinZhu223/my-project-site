@@ -3,82 +3,104 @@ export default function ExperienceSection() {
     {
       title: "Research Lead",
       company: "Bina Labs",
-      period: "Nov 2024 - Present",
+      period: "Nov 2024 — Present",
+      type: "Research",
       description: [
-        "Architect and optimize end-to-end computer-vision/ML workflows for post-disaster assessment, harnessing V7 Darwin and LabelBox to annotate and preprocess a fleet of 30,000+ UAV imagery frames.",
-        "Developing Python-based algorithms for damage assessment using computer vision and semantic segmentation.",
+        "Lead a 10-person research team developing automated flood-damage assessment pipelines for Arch Insurance; achieved 74.67% mIoU on RescueNet, outperforming standard baselines by ~30%.",
+        "Engineered a high-resolution training strategy using 1024×1024 center cropping, Online Hard Example Mining (OHEM), and Compound Loss, driving a 9.6% IoU improvement in detecting major building damage.",
+        "Developed a custom smooth sliding-window inference pipeline to eliminate stitching artifacts in 4K satellite imagery.",
+        "Enabled large-scale training on 100k+ images by containerizing GPU workflows with Docker on Jetstream Cloud."
       ]
     },
     {
-      title: "Biostatistics and Programming Intern",
-      company: "Incyte Corporation",
-      period: "Jun 2025 - Jul 2025",
+      title: "1st Place — Data for Good Hackathon",
+      company: "JPMorgan Chase",
+      period: "Oct 2025",
+      type: "Hackathon",
       description: [
-        "Developed a statistical tool in R for projecting event timing in clinical trials to support interim and final analysis planning.",
-        "Built and validated Weibull mixture survival models; benchmarked against Kaplan-Meier estimates and visualized results using ggplot2.",
-        "Engineered a custom R function to generate time-locked survival plots across different cutoff points, automating exploratory workflows."
+        "Achieved 1st place (top team among 7 nonprofit-aligned teams, 20 total competitors) analyzing 10 datasets (~3,000 rows each) to uncover drivers of student learning outcomes over a 3-year period.",
+        "Built an end-to-end analysis pipeline using Python (pandas, seaborn, matplotlib), engineered 8+ derived features including pre/post score deltas, and evaluated models using R² and RMSE.",
+        "Developed and presented data-driven recommendations to JPMorgan and NFTE stakeholders for curriculum and regional strategy modifications."
+      ]
+    },
+    {
+      title: "Biostatistics & Programming Intern",
+      company: "Incyte Corporation",
+      period: "Jun 2025 — Jul 2025",
+      type: "Internship",
+      description: [
+        "Enabled comparative analysis of survival projections across 4+ time-lock scenarios by developing R visualizations (tidyverse, ggplot2) to benchmark Weibull mixture models against Kaplan–Meier curves.",
+        "Cut manual configuration time by ~80–90% and increased code reusability across 5+ datasets by refactoring legacy scripts into modular components.",
+        "Accelerated workflow execution from minutes to seconds by automating the generation of projection plots for the biostatistics team."
       ]
     }
   ];
 
   return (
-    <section className="flex flex-col items-center justify-center py-20 bg-gray-50 dark:bg-gray-900" id="experience">
-      <div className="mx-auto max-w-screen-lg px-4 sm:px-6 lg:px-8">
+    <section className="py-24" id="experience" style={{ background: 'var(--surface)' }}>
+      <div className="mx-auto max-w-6xl px-6">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <div className="flex items-center justify-center mb-4">
-            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">
-              Professional Experience
-            </h2>
-          </div>
-          <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">
+          <span className="section-badge">
+            Experience
+          </span>
+          <h2 className="section-title">
+            Professional Experience
+          </h2>
+          <p className="section-subtitle">
+            Research, internships, and competitive achievements
           </p>
         </div>
 
-        {/* Timeline */}
-        <div className="relative max-w-4xl mx-auto">
+        {/* Timeline - Desktop */}
+        <div className="relative max-w-4xl mx-auto hidden md:block">
           {/* Timeline Line */}
-          <div className="absolute left-1/2 transform -translate-x-px top-0 bottom-0 w-0.5 bg-gradient-to-b from-purple-500 via-indigo-500 to-blue-500"></div>
+          <div className="timeline-line"></div>
 
           {/* Experience Items */}
-          <div className="space-y-12">
+          <div className="space-y-16">
             {experiences.map((exp, index) => (
               <div key={index} className={`relative flex items-center ${index % 2 === 0 ? 'flex-row' : 'flex-row-reverse'}`}>
                 {/* Timeline Dot */}
-                <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-white dark:bg-gray-800 border-4 border-purple-500 rounded-full z-10"></div>
+                <div className="absolute left-1/2 transform -translate-x-1/2 timeline-dot z-10"></div>
 
                 {/* Content Card */}
-                <div className={`w-1/2 ${index % 2 === 0 ? 'pr-8' : 'pl-8'}`}>
-                  <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
-                    {/* Period Badge */}
-                    <div className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 mb-4">
-                      <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                      </svg>
-                      {exp.period}
+                <div className={`w-[calc(50%_-_40px)] ${index % 2 === 0 ? 'pr-0' : 'pl-0'}`}>
+                  <div className="card card-hover p-7 relative overflow-hidden">
+                    {/* Top accent */}
+                    <div className="absolute top-0 left-0 right-0 h-0.5" style={{ background: 'var(--accent-500)' }}></div>
+
+                    {/* Type + Period */}
+                    <div className="flex items-center gap-3 mb-4 flex-wrap">
+                      <span className="text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md"
+                        style={{
+                          background: 'rgba(245, 158, 11, 0.08)',
+                          color: 'var(--accent-400)',
+                          border: '1px solid rgba(245, 158, 11, 0.15)'
+                        }}>
+                        {exp.type}
+                      </span>
+                      <span className="text-xs text-neutral-500 font-medium">
+                        {exp.period}
+                      </span>
                     </div>
 
                     {/* Job Title */}
-                    <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
+                    <h3 className="text-lg font-bold text-white mb-1.5 leading-tight">
                       {exp.title}
                     </h3>
 
                     {/* Company */}
-                    <div className="flex items-center mb-4">
-                      <svg className="w-5 h-5 text-indigo-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                      </svg>
-                      <span className="text-lg font-semibold text-indigo-600 dark:text-indigo-400">
-                        {exp.company}
-                      </span>
-                    </div>
+                    <p className="text-sm font-medium mb-4" style={{ color: 'var(--accent-400)' }}>
+                      {exp.company}
+                    </p>
 
                     {/* Description */}
-                    <ul className="space-y-2">
+                    <ul className="space-y-2.5">
                       {exp.description.map((item, itemIndex) => (
                         <li key={itemIndex} className="flex items-start">
-                          <div className="w-2 h-2 bg-gradient-to-r from-purple-500 to-indigo-500 rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                          <span className="text-gray-700 dark:text-gray-300 leading-relaxed">
+                          <span className="w-1 h-1 rounded-full mt-2 mr-2.5 flex-shrink-0" style={{ background: 'var(--accent-500)' }}></span>
+                          <span className="text-neutral-400 text-sm leading-relaxed">
                             {item}
                           </span>
                         </li>
@@ -87,13 +109,55 @@ export default function ExperienceSection() {
                   </div>
                 </div>
 
-                {/* Spacer for desktop */}
-                <div className="w-1/2"></div>
+                {/* Spacer */}
+                <div className="w-[calc(50%_-_40px)]"></div>
               </div>
             ))}
           </div>
         </div>
 
+        {/* Timeline - Mobile */}
+        <div className="md:hidden space-y-6">
+          {experiences.map((exp, index) => (
+            <div key={index} className="card card-hover p-6 relative overflow-hidden">
+              <div className="absolute top-0 left-0 right-0 h-0.5" style={{ background: 'var(--accent-500)' }}></div>
+
+              {/* Type + Period */}
+              <div className="flex items-center gap-3 mb-3 flex-wrap">
+                <span className="text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded"
+                  style={{
+                    background: 'rgba(245, 158, 11, 0.08)',
+                    color: 'var(--accent-400)',
+                    border: '1px solid rgba(245, 158, 11, 0.15)'
+                  }}>
+                  {exp.type}
+                </span>
+                <span className="text-xs text-neutral-500 font-medium">
+                  {exp.period}
+                </span>
+              </div>
+
+              <h3 className="text-base font-bold text-white mb-1 leading-tight">
+                {exp.title}
+              </h3>
+
+              <p className="text-sm font-medium mb-3" style={{ color: 'var(--accent-400)' }}>
+                {exp.company}
+              </p>
+
+              <ul className="space-y-2">
+                {exp.description.map((item, itemIndex) => (
+                  <li key={itemIndex} className="flex items-start">
+                    <span className="w-1 h-1 rounded-full mt-2 mr-2 flex-shrink-0" style={{ background: 'var(--accent-500)' }}></span>
+                    <span className="text-neutral-400 text-sm leading-relaxed">
+                      {item}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -12,32 +12,33 @@ export default function AnimatedBackground() {
     let animationFrameId;
     let particles = [];
 
-    // Set canvas size
     const resizeCanvas = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     };
 
-    // Subtle floating particle class
     class Particle {
       constructor() {
         this.x = Math.random() * canvas.width;
         this.y = Math.random() * canvas.height;
-        this.size = Math.random() * 3 + 1; // Larger particles
-        this.speedX = (Math.random() - 0.5) * 0.5; // Much slower movement
-        this.speedY = (Math.random() - 0.5) * 0.5;
-        this.opacity = Math.random() * 0.3 + 0.1; // More visible
-        this.color = `rgba(99, 102, 241, ${this.opacity})`; // Consistent blue color
-        this.floatOffset = Math.random() * Math.PI * 2;
-        this.floatSpeed = 0.02 + Math.random() * 0.01;
+        this.size = Math.random() * 1.5 + 0.3;
+        this.speedX = (Math.random() - 0.5) * 0.15;
+        this.speedY = (Math.random() - 0.5) * 0.15;
+        this.opacity = Math.random() * 0.25 + 0.05;
+
+        // Warm amber tones
+        const colors = [
+          `rgba(245, 158, 11, ${this.opacity})`,   // amber-500
+          `rgba(251, 191, 36, ${this.opacity * 0.6})`,  // amber-400
+          `rgba(163, 163, 163, ${this.opacity * 0.4})`,  // neutral-400
+        ];
+        this.color = colors[Math.floor(Math.random() * colors.length)];
       }
 
       update() {
-        // Gentle floating motion
         this.x += this.speedX;
-        this.y += this.speedY + Math.sin(Date.now() * this.floatSpeed + this.floatOffset) * 0.1;
+        this.y += this.speedY;
 
-        // Wrap around edges
         if (this.x > canvas.width + 10) this.x = -10;
         if (this.x < -10) this.x = canvas.width + 10;
         if (this.y > canvas.height + 10) this.y = -10;
@@ -55,47 +56,52 @@ export default function AnimatedBackground() {
       }
     }
 
-    // Initialize particles
     const initParticles = () => {
       particles = [];
-      const particleCount = Math.min(50, Math.floor((canvas.width * canvas.height) / 15000)); // More particles
-      for (let i = 0; i < particleCount; i++) {
+      const count = Math.min(30, Math.floor((canvas.width * canvas.height) / 40000));
+      for (let i = 0; i < count; i++) {
         particles.push(new Particle());
       }
     };
 
-    // Animation loop
+    const drawConnections = () => {
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+
+          if (distance < 120) {
+            ctx.save();
+            ctx.globalAlpha = (1 - distance / 120) * 0.06;
+            ctx.strokeStyle = 'rgba(245, 158, 11, 1)';
+            ctx.lineWidth = 0.5;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+      }
+    };
+
     const animate = () => {
-      if (!canvas || !ctx) return;
-      
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
-      // Reset global alpha for each frame
-      ctx.globalAlpha = 1;
-      
-      // Update and draw particles
-      particles.forEach(particle => {
-        particle.update();
-        particle.draw();
+
+      particles.forEach(p => {
+        p.update();
+        p.draw();
       });
 
-      // Reset global alpha after drawing
-      ctx.globalAlpha = 1;
-
+      drawConnections();
       animationFrameId = requestAnimationFrame(animate);
     };
 
-    // Initialize with delay to ensure DOM is ready
-    const init = () => {
-      resizeCanvas();
-      initParticles();
-      animate();
-    };
-    
-    // Small delay to ensure canvas is properly mounted
-    setTimeout(init, 100);
+    resizeCanvas();
+    initParticles();
+    animate();
 
-    // Handle resize
     const handleResize = () => {
       resizeCanvas();
       initParticles();
@@ -103,7 +109,6 @@ export default function AnimatedBackground() {
 
     window.addEventListener('resize', handleResize);
 
-    // Cleanup
     return () => {
       window.removeEventListener('resize', handleResize);
       cancelAnimationFrame(animationFrameId);
@@ -113,11 +118,8 @@ export default function AnimatedBackground() {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed top-0 left-0 w-full h-full pointer-events-none"
-      style={{ 
-        background: 'transparent',
-        zIndex: 1
-      }}
+      className="fixed inset-0 pointer-events-none"
+      style={{ zIndex: 1, opacity: 0.6 }}
     />
   );
 }

@@ -1,35 +1,22 @@
-import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import AnimatedBackground from "../components/AnimatedBackground";
 import ScrollAnimations from "../components/ScrollAnimations";
-import InteractiveElements from "../components/InteractiveElements";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata = {
-  title: "Kevin Zhu - Portfolio",
-  description: "Software Engineer & Data Scientist Portfolio",
+  title: "Kevin Zhu — Software Engineer & Data Scientist",
+  description: "Portfolio of Kevin Zhu — Software Engineer & Data Scientist at Lehigh University. Projects in AI/ML, full-stack development, and data science.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased relative`}>
+      <body className="antialiased relative">
         <AnimatedBackground />
         <div className="relative z-10">
           {children}
         </div>
         <ScrollAnimations />
-        <InteractiveElements />
         <Analytics />
       </body>
     </html>
